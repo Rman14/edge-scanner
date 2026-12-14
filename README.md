@@ -151,6 +151,21 @@ Tested on Windows. macOS and Linux should work through `start_scanner.sh`.
 
 ## Quick start
 
+**With Docker Compose (no app rebuild):** Configure your provider keys in `.env`
+(start from `.env.example` if needed). Use your existing compiled dashboard in
+`dashboard-v2/dist/`; on a fresh clone, copy that whole directory from a matching
+installation, including its assets. From the repository root, run:
+
+```sh
+docker compose up -d
+```
+
+Open http://localhost:7777. The first start builds only the Python dependency image.
+The container reads the app and dashboard directly from this checkout and saves
+scanner state in `data/` on the host. Stop it with `docker compose down`.
+After Python code or configuration changes, use `docker compose restart`; use
+`docker compose up -d --build` when Python dependencies change.
+
 On Windows, clone the repository and run `setup.bat`. It checks your Python and Node versions,
 installs everything, builds the dashboard and creates `.env`. Then add your keys to `.env` and run
 `start_scanner.bat`.

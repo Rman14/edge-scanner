@@ -1,0 +1,8 @@
+services:
+  scanner:
+    build: .
+    ports:
+      - "127.0.0.1:7777:7777"
+    volumes:
+      - .:/app:ro
+      - ./data:/app/data
